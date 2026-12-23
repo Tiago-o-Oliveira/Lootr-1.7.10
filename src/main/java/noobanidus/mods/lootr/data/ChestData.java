@@ -67,8 +67,14 @@ public class ChestData extends WorldSavedData {
         NBTTagList list = new NBTTagList();
         for (Map.Entry<UUID, ItemStack[]> e : inventories.entrySet()) {
             NBTTagCompound t = new NBTTagCompound();
-            t.setLong("M", e.getKey().getMostSignificantBits());
-            t.setLong("L", e.getKey().getLeastSignificantBits());
+            t.setLong(
+                "M",
+                e.getKey()
+                    .getMostSignificantBits());
+            t.setLong(
+                "L",
+                e.getKey()
+                    .getLeastSignificantBits());
             t.setInteger("size", e.getValue().length);
             t.setTag("items", TileLootrChest.writeItems(e.getValue()));
             list.appendTag(t);

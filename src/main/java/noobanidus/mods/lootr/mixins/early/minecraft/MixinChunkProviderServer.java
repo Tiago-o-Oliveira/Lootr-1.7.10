@@ -1,4 +1,4 @@
-package noobanidus.mods.lootr.mixins;
+package noobanidus.mods.lootr.mixins.early.minecraft;
 
 import net.minecraft.world.chunk.IChunkProvider;
 import net.minecraft.world.gen.ChunkProviderServer;

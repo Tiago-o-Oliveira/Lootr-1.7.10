@@ -13,3 +13,6 @@ lootr.commands.cleared=Cleared %s Lootr inventories for %s.
 lootr.commands.categories=Loot categories: %s
 lootr.commands.info.none=Look at a Lootr chest to see its info.
 lootr.commands.info=Lootr chest: id %s, source %s, opened by %s player(s).
+lootr.config.worldgen=World generation
+lootr.config.breaking=Breaking
+lootr.config.misc=Miscellaneous

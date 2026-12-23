@@ -8,8 +8,8 @@ import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.world.BlockEvent;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import noobanidus.mods.lootr.LootrConfig;
 import noobanidus.mods.lootr.block.BlockLootrChest;
+import noobanidus.mods.lootr.config.BreakingConfig;
 
 public class BreakHandler {
 
@@ -19,11 +19,11 @@ public class BreakHandler {
         EntityPlayer player = event.getPlayer();
         if (player == null) return;
         if (player instanceof FakePlayer) {
-            if (!LootrConfig.ENABLE_FAKE_PLAYER_BREAK) event.setCanceled(true);
+            if (!BreakingConfig.enableFakePlayerBreak) event.setCanceled(true);
             return;
         }
         ChatStyle aqua = new ChatStyle().setColor(EnumChatFormatting.AQUA);
-        if (LootrConfig.DISABLE_BREAK) {
+        if (BreakingConfig.disableBreak) {
             if (player.capabilities.isCreativeMode) {
                 if (!player.isSneaking()) {
                     event.setCanceled(true);

@@ -20,7 +20,7 @@ import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import noobanidus.mods.lootr.Lootr;
-import noobanidus.mods.lootr.LootrConfig;
+import noobanidus.mods.lootr.config.WorldgenConfig;
 import noobanidus.mods.lootr.data.LootPool;
 import noobanidus.mods.lootr.tile.TileLootrChest;
 
@@ -40,8 +40,8 @@ public class WorldGenHandler {
 
     static void enqueueTagged(TileEntityChest chest, String category, LootPool pool) {
         World world = chest.getWorldObj();
-        if (!LootrConfig.isDimensionAllowed(world.provider.dimensionId)) return;
-        if (!LootrConfig.CONVERT_TAGGED_CHESTS || LootrConfig.CATEGORY_BLACKLIST.contains(category)) {
+        if (!WorldgenConfig.isDimensionAllowed(world.provider.dimensionId)) return;
+        if (!WorldgenConfig.convertTaggedChests || WorldgenConfig.isCategoryBlacklisted(category)) {
             SKIPPED.add(key(world, chest.xCoord, chest.yCoord, chest.zCoord));
             return;
         }
@@ -49,14 +49,14 @@ public class WorldGenHandler {
     }
 
     static void trackWorldGenChest(World world, int x, int y, int z) {
-        if (!LootrConfig.isDimensionAllowed(world.provider.dimensionId)) return;
+        if (!WorldgenConfig.isDimensionAllowed(world.provider.dimensionId)) return;
         if (WORLDGEN_KEYS.add(key(world, x, y, z))) WORLDGEN_CHESTS.add(new PendingPos(world, x, y, z));
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onPopulate(PopulateChunkEvent.Post event) {
-        if (event.world.isRemote || !LootrConfig.CONVERT_UNTAGGED_CHESTS) return;
-        if (!LootrConfig.isDimensionAllowed(event.world.provider.dimensionId)) return;
+        if (event.world.isRemote || !WorldgenConfig.convertUntaggedChests) return;
+        if (!WorldgenConfig.isDimensionAllowed(event.world.provider.dimensionId)) return;
         CHUNKS.add(new PendingChunk(event.world, event.chunkX, event.chunkZ));
     }
 
@@ -162,8 +162,13 @@ public class WorldGenHandler {
                     pool != null,
                     reference != null);
             } else {
-                Lootr.LOG.error("Replacement at {} {} {} in dim {} is not a Lootr chest: {}", x, y, z,
-                    world.provider.dimensionId, te);
+                Lootr.LOG.error(
+                    "Replacement at {} {} {} in dim {} is not a Lootr chest: {}",
+                    x,
+                    y,
+                    z,
+                    world.provider.dimensionId,
+                    te);
             }
         } catch (RuntimeException e) {
             Lootr.LOG.error("Couldn't convert chest at {} {} {}", x, y, z, e);

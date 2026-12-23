@@ -114,7 +114,12 @@ public class TileLootrChest extends TileEntity {
 
         prevLidAngle = lidAngle;
         if (numPlayersUsing > 0 && lidAngle == 0.0F) {
-            worldObj.playSoundEffect(xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D, "random.chestopen", 0.5F,
+            worldObj.playSoundEffect(
+                xCoord + 0.5D,
+                yCoord + 0.5D,
+                zCoord + 0.5D,
+                "random.chestopen",
+                0.5F,
                 worldObj.rand.nextFloat() * 0.1F + 0.9F);
         }
         if (numPlayersUsing == 0 && lidAngle > 0.0F || numPlayersUsing > 0 && lidAngle < 1.0F) {
@@ -122,7 +127,12 @@ public class TileLootrChest extends TileEntity {
             lidAngle += numPlayersUsing > 0 ? 0.1F : -0.1F;
             if (lidAngle > 1.0F) lidAngle = 1.0F;
             if (lidAngle < 0.5F && before >= 0.5F) {
-                worldObj.playSoundEffect(xCoord + 0.5D, yCoord + 0.5D, zCoord + 0.5D, "random.chestclosed", 0.5F,
+                worldObj.playSoundEffect(
+                    xCoord + 0.5D,
+                    yCoord + 0.5D,
+                    zCoord + 0.5D,
+                    "random.chestclosed",
+                    0.5F,
                     worldObj.rand.nextFloat() * 0.1F + 0.9F);
             }
             if (lidAngle < 0.0F) lidAngle = 0.0F;
@@ -165,7 +175,9 @@ public class TileLootrChest extends TileEntity {
         pool = tag.hasKey("LootrPool", Constants.NBT.TAG_COMPOUND) ? LootPool.read(tag.getCompoundTag("LootrPool"))
             : null;
         if (tag.hasKey("LootrReference", Constants.NBT.TAG_LIST)) {
-            reference = readItems(tag.getTagList("LootrReference", Constants.NBT.TAG_COMPOUND), tag.getInteger("LootrReferenceSize"));
+            reference = readItems(
+                tag.getTagList("LootrReference", Constants.NBT.TAG_COMPOUND),
+                tag.getInteger("LootrReferenceSize"));
         } else {
             reference = null;
         }

@@ -13,7 +13,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.ChestGenHooks;
 
 import noobanidus.mods.lootr.Lootr;
-import noobanidus.mods.lootr.LootrConfig;
+import noobanidus.mods.lootr.config.WorldgenConfig;
 import noobanidus.mods.lootr.data.LootPool;
 
 /** Called from the mixins. Runs on the server thread during world generation. */
@@ -76,7 +76,7 @@ public final class LootrHooks {
     public static void onSetTileEntity(World world, int x, int y, int z, TileEntity tile) {
         if (populateDepth <= 0 || tile == null || world == null || world.isRemote) return;
         if (tile.getClass() != TileEntityChest.class) return;
-        if (!LootrConfig.CONVERT_UNTAGGED_CHESTS) return;
+        if (!WorldgenConfig.convertUntaggedChests) return;
         WorldGenHandler.trackWorldGenChest(world, x, y, z);
     }
 
