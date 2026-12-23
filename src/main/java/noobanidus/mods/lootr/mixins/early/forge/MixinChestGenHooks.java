@@ -1,4 +1,4 @@
-package noobanidus.mods.lootr.mixins;
+package noobanidus.mods.lootr.mixins.early.forge;
 
 import java.util.ArrayList;
 import java.util.Random;

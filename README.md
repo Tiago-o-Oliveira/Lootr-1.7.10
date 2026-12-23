@@ -1,46 +1,61 @@
-# Lootr for 1.7.10 (unofficial backport)
+# Lootr 1.7.10
 
-Per-player loot chests for Minecraft 1.7.10 / Forge 10.13.4.1614.
-Every player gets their own loot from world-generated chests, so the first person to find a dungeon doesn't take everything.
-
-Original mod: [Lootr](https://github.com/LootrMinecraft/Lootr) by noobanidus and contributors (MIT). This port is based on the 1.12.2 branch.
-
-## Requirements
-- Forge 1.7.10 (10.13.4.1614)
-- **UniMixins** (already in GTNH and most GTNH-based packs)
-
-## How it works on 1.7.10
-1.7.10 has no loot tables: structures fill chests immediately via Forge's `ChestGenHooks`.
-Lootr mixes into `ChestGenHooks.getItems` and `WeightedRandomChestContent.generateChestContents` to learn which
-category filled each world-gen chest, then at the end of the tick swaps the chest for a Lootr chest that remembers the category.
-Every player who opens it gets an independent roll of that category, stored per world in `data/lootr/`.
-
-Some mods build their own private `ChestGenHooks` instead of a registered category (Runic Dungeons does this). Looking
-that category up later would give an empty chest, so Lootr copies the mod's loot pool onto the chest and rolls that copy
-for every player.
-
-Chests filled by hand (mods that don't use `ChestGenHooks`, such as Roguelike Dungeons) are converted too, but since they
-can't be re-rolled, each player gets their own copy of the original contents (toggle: `convertUntaggedChests`). Lootr
-watches every chest placed while a chunk is being populated, so chests that a large structure puts into neighbouring,
-already generated chunks are caught as well.
-
-Every converted chest also keeps a copy of its original contents as a fallback, used if its category can no longer be
-rolled (for example after a MineTweaker script empties it).
-
-Compatibility written for (checked against their code, not yet in game): Runic Dungeons 1.1.7b, Roguelike Dungeons 1.7.0-GTNH, and the YUNG-style structure ports.
-
-Lootr chests are not `IInventory`, so hoppers, pipes and AE2/GT machines can't extract from or insert into them.
+Per-player loot chests for Minecraft 1.7.10. Every player gets their own loot from world-generated chests, so the first
+person to find a dungeon doesn't take everything. An unofficial backport of [Lootr](https://github.com/LootrMinecraft/Lootr)
+by noobanidus, based on its 1.12.2 branch.
 
 ## Features
-- Loot chest and trapped loot chest, with the "opened" texture shown only to players who already looted that chest
-- Sneak + right-click to show a chest as unopened again (cosmetic)
-- Breaking requires sneaking (or can be disabled entirely); fake players blocked by default
-- Config: category blacklist (bonus chest by default), dimension white/blacklist, blast resistance, comparator output
-- `/lootr chest [category]`, `/lootr trapped [category]`, `/lootr clear <player|uuid>`, `/lootr categories`, `/lootr info`
 
-## Not ported (yet)
-- Mineshaft minecart chests (1.7.10 mineshafts use chest minecarts, not chest blocks)
-- Decay / refresh timers, shulker boxes, advancements (don't exist in 1.7.10)
+- World-generated chests become loot chests. Each player who opens one gets their own inventory, saved per world in
+`data/lootr/`.
+- Chests filled through a Forge loot category (vanilla structures and most mods) are rolled again for every player, so
+everyone gets different loot from the same category.
+- Mods that roll their own private loot pool (like Runic Dungeons) get that pool copied onto the chest, and each player
+rolls the copy.
+- Chests filled by hand (like Roguelike Dungeons) give every player a copy of the original contents. Chests that a big
+structure places in neighbouring, already generated chunks are found too.
+- Every converted chest keeps a copy of its original contents as a fallback, used if its loot category can no longer be
+rolled.
+- Loot chest and trapped loot chest. The "opened" texture is shown only to players who already looted that chest, and
+sneak + right-click shows it as unopened again.
+- Lootr chests expose no inventory, so hoppers, pipes and storage networks can't take from or add to them.
+- Breaking needs sneaking, or can be disabled. Fake players can't break them by default.
+- `/lootr chest [category]`, `/lootr trapped [category]`, `/lootr clear <player|uuid>`, `/lootr categories`,
+`/lootr info`
 
-## Building
-GTNH ExampleMod template / RetroFuturaGradle: `./gradlew build` → `build/libs/lootr-<version>.jar`
+## Supported Structures
+
+Anything that fills vanilla chests during world generation, including vanilla structures and:
+
+- Runic Dungeons
+- Roguelike Dungeons
+- YUNG's Better Dungeons, Mineshafts, Nether Fortresses, Strongholds and Witch Huts (our 1.7.10 ports)
+
+Modded chest blocks (Iron Chests and others) are left alone.
+
+## Not Supported Yet
+
+- Mineshaft chest minecarts
+- Decay and refresh timers
+
+## Configuration
+
+The config file is `config/lootr.cfg`.
+
+- **worldgen**: which chests are converted, a loot category blacklist (bonus chest by default), and dimension filters.
+- **breaking**: break protection, fake players and explosion resistance.
+- **misc**: comparator output.
+
+## Hard Dependencies
+
+- [GTNHLib](https://github.com/GTNewHorizons/GTNHLib)
+- [UniMixins](https://github.com/LegacyModdingMC/UniMixins)
+
+## Credits
+
+- Original Lootr by [noobanidus](https://github.com/noobanidus) and contributors (MIT)
+- Build system by [GTNewHorizons](https://github.com/GTNewHorizons)
+
+### AI Disclosure
+The code is written with the help of Claude, an AI by Anthropic, and is reviewed and tested by a human. The mod
+contains no AI-generated art.

@@ -21,7 +21,12 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
 
-@Mod(modid = Lootr.MODID, name = "Lootr", version = Tags.VERSION, acceptedMinecraftVersions = "[1.7.10]")
+@Mod(
+    modid = Lootr.MODID,
+    name = "Lootr",
+    version = Tags.VERSION,
+    acceptedMinecraftVersions = "[1.7.10]",
+    dependencies = "required-after:gtnhlib@[0.11.23,);")
 public class Lootr {
 
     public static final String MODID = "lootr";
@@ -48,8 +53,6 @@ public class Lootr {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
-        LootrConfig.load(event.getSuggestedConfigurationFile());
-
         CHEST = new BlockLootrChest(false).setBlockName("lootr_chest");
         TRAPPED_CHEST = new BlockLootrChest(true).setBlockName("lootr_trapped_chest");
         GameRegistry.registerBlock(CHEST, "lootr_chest");

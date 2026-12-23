@@ -1,4 +1,4 @@
-package noobanidus.mods.lootr.mixins;
+package noobanidus.mods.lootr.mixins.early.minecraft;
 
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;

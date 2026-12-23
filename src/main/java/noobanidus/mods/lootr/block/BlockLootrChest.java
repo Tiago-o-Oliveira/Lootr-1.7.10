@@ -20,7 +20,8 @@ import net.minecraftforge.common.util.ForgeDirection;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import noobanidus.mods.lootr.Lootr;
-import noobanidus.mods.lootr.LootrConfig;
+import noobanidus.mods.lootr.config.BreakingConfig;
+import noobanidus.mods.lootr.config.MiscConfig;
 import noobanidus.mods.lootr.data.LootrStorage;
 import noobanidus.mods.lootr.tile.TileLootrChest;
 
@@ -99,8 +100,8 @@ public class BlockLootrChest extends BlockContainer {
     @Override
     public float getExplosionResistance(Entity exploder, World world, int x, int y, int z, double ex, double ey,
         double ez) {
-        if (LootrConfig.BLAST_IMMUNE) return Float.MAX_VALUE;
-        if (LootrConfig.BLAST_RESISTANT) return 16.0F;
+        if (BreakingConfig.blastImmune) return Float.MAX_VALUE;
+        if (BreakingConfig.blastResistant) return 16.0F;
         return super.getExplosionResistance(exploder, world, x, y, z, ex, ey, ez);
     }
 
@@ -111,7 +112,7 @@ public class BlockLootrChest extends BlockContainer {
 
     @Override
     public int getComparatorInputOverride(World world, int x, int y, int z, int side) {
-        return LootrConfig.ZERO_COMPARATOR ? 0 : 1;
+        return MiscConfig.zeroComparator ? 0 : 1;
     }
 
     @Override
