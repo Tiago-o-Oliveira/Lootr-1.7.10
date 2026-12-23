@@ -28,12 +28,11 @@ sneak + right-click shows it as unopened again.
 Anything that fills vanilla chests during world generation, including vanilla structures and:
 
 - Runic Dungeons
-- Roguelike Dungeons
-- YUNG's Better Dungeons, Mineshafts, Nether Fortresses, Strongholds and Witch Huts (our 1.7.10 ports)
+- Roguelike Dungeons (GTNH Version)
 
 Modded chest blocks (Iron Chests and others) are left alone.
 
-## Not Supported Yet
+##  Planned
 
 - Mineshaft chest minecarts
 - Decay and refresh timers
