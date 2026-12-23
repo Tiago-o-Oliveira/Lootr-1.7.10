@@ -8,8 +8,8 @@ import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.world.BlockEvent;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import noobanidus.mods.lootr.config.BreakingConfig;
 import noobanidus.mods.lootr.block.BlockLootrChest;
+import noobanidus.mods.lootr.config.BreakingConfig;
 
 public class BreakHandler {
 

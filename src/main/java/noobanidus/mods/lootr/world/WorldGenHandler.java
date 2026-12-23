@@ -162,8 +162,13 @@ public class WorldGenHandler {
                     pool != null,
                     reference != null);
             } else {
-                Lootr.LOG.error("Replacement at {} {} {} in dim {} is not a Lootr chest: {}", x, y, z,
-                    world.provider.dimensionId, te);
+                Lootr.LOG.error(
+                    "Replacement at {} {} {} in dim {} is not a Lootr chest: {}",
+                    x,
+                    y,
+                    z,
+                    world.provider.dimensionId,
+                    te);
             }
         } catch (RuntimeException e) {
             Lootr.LOG.error("Couldn't convert chest at {} {} {}", x, y, z, e);

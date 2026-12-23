@@ -91,9 +91,16 @@ public final class LootPool {
             ItemStack stack = ItemStack.loadItemStackFromNBT(t);
             if (stack == null) continue; // item no longer exists (mod removed)
             entries.add(
-                new WeightedRandomChestContent(stack, t.getInteger("LMin"), t.getInteger("LMax"), t.getInteger("LWeight")));
+                new WeightedRandomChestContent(
+                    stack,
+                    t.getInteger("LMin"),
+                    t.getInteger("LMax"),
+                    t.getInteger("LWeight")));
         }
         if (entries.isEmpty()) return null;
-        return new LootPool(entries.toArray(new WeightedRandomChestContent[0]), tag.getInteger("Min"), tag.getInteger("Max"));
+        return new LootPool(
+            entries.toArray(new WeightedRandomChestContent[0]),
+            tag.getInteger("Min"),
+            tag.getInteger("Max"));
     }
 }

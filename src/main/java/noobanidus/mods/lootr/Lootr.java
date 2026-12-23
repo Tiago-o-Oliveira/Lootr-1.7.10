@@ -4,11 +4,7 @@ import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
 import net.minecraftforge.common.MinecraftForge;
-import noobanidus.mods.lootr.block.BlockLootrChest;
-import noobanidus.mods.lootr.command.CommandLootr;
-import noobanidus.mods.lootr.event.BreakHandler;
-import noobanidus.mods.lootr.tile.TileLootrChest;
-import noobanidus.mods.lootr.world.WorldGenHandler;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -20,6 +16,11 @@ import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
+import noobanidus.mods.lootr.block.BlockLootrChest;
+import noobanidus.mods.lootr.command.CommandLootr;
+import noobanidus.mods.lootr.event.BreakHandler;
+import noobanidus.mods.lootr.tile.TileLootrChest;
+import noobanidus.mods.lootr.world.WorldGenHandler;
 
 @Mod(
     modid = Lootr.MODID,

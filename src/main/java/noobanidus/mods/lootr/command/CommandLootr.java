@@ -135,7 +135,8 @@ public class CommandLootr extends CommandBase {
     @Override
     @SuppressWarnings("rawtypes")
     public List addTabCompletionOptions(ICommandSender sender, String[] args) {
-        if (args.length == 1) return getListOfStringsMatchingLastWord(args, "chest", "trapped", "clear", "categories", "info");
+        if (args.length == 1)
+            return getListOfStringsMatchingLastWord(args, "chest", "trapped", "clear", "categories", "info");
         if (args.length == 2 && (args[0].equalsIgnoreCase("chest") || args[0].equalsIgnoreCase("trapped"))) {
             return getListOfStringsMatchingLastWord(args, categories().toArray(new String[0]));
         }
