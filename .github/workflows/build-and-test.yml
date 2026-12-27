@@ -7,6 +7,13 @@ on:
   push:
     branches: [ master, main, release/** ]
 
+# The linkage check in the shared workflow asks for these, and GitHub won't start the build without them
+permissions:
+  actions: read
+  contents: read
+  pull-requests: write
+  statuses: write
+
 jobs:
   build-and-test:
     uses: GTNewHorizons/GTNH-Actions-Workflows/.github/workflows/build-and-test.yml@master
