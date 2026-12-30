@@ -16,9 +16,12 @@ import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
+import noobanidus.mods.lootr.block.BlockLootrBarrel;
 import noobanidus.mods.lootr.block.BlockLootrChest;
+import noobanidus.mods.lootr.compat.EtFuturumCompat;
 import noobanidus.mods.lootr.command.CommandLootr;
 import noobanidus.mods.lootr.event.BreakHandler;
+import noobanidus.mods.lootr.tile.TileLootrBarrel;
 import noobanidus.mods.lootr.tile.TileLootrChest;
 import noobanidus.mods.lootr.world.WorldGenHandler;
 
@@ -27,7 +30,7 @@ import noobanidus.mods.lootr.world.WorldGenHandler;
     name = "Lootr",
     version = Tags.VERSION,
     acceptedMinecraftVersions = "[1.7.10]",
-    dependencies = "required-after:gtnhlib@[0.11.23,);")
+    dependencies = "required-after:gtnhlib@[0.11.23,);after:etfuturum;")
 public class Lootr {
 
     public static final String MODID = "lootr";
@@ -43,6 +46,8 @@ public class Lootr {
 
     public static Block CHEST;
     public static Block TRAPPED_CHEST;
+    /** Null unless Et Futurum Requiem is loaded. */
+    public static Block BARREL;
 
     public static final CreativeTabs TAB = new CreativeTabs(MODID) {
 
@@ -59,6 +64,11 @@ public class Lootr {
         GameRegistry.registerBlock(CHEST, "lootr_chest");
         GameRegistry.registerBlock(TRAPPED_CHEST, "lootr_trapped_chest");
         GameRegistry.registerTileEntity(TileLootrChest.class, "lootr:lootr_chest");
+        if (EtFuturumCompat.isLoaded()) {
+            BARREL = new BlockLootrBarrel().setBlockName("lootr_barrel");
+            GameRegistry.registerBlock(BARREL, "lootr_barrel");
+            GameRegistry.registerTileEntity(TileLootrBarrel.class, "lootr:lootr_barrel");
+        }
 
         proxy.preInit();
     }

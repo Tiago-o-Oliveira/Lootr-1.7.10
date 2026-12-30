@@ -9,6 +9,7 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
+import noobanidus.mods.lootr.tile.TileLootrBarrel;
 import noobanidus.mods.lootr.tile.TileLootrChest;
 
 public class LootrChestRenderer extends TileEntitySpecialRenderer {
@@ -19,6 +20,7 @@ public class LootrChestRenderer extends TileEntitySpecialRenderer {
 
     @Override
     public void renderTileEntityAt(TileEntity te, double x, double y, double z, float partial) {
+        if (te instanceof TileLootrBarrel) return; // barrels are plain blocks, drawn by Et Futurum's renderer
         TileLootrChest chest = (TileLootrChest) te;
         int meta = chest.hasWorldObj() ? chest.getBlockMetadata() : 0;
 

@@ -24,6 +24,11 @@ public class WorldgenConfig {
     @Config.DefaultBoolean(true)
     public static boolean convertUntaggedChests;
 
+    @Config.Comment({ "Also convert Et Futurum Requiem's wooden barrels placed during world generation (for example in",
+        "our YUNG structure ports). They follow the same rules as chests. Does nothing without Et Futurum." })
+    @Config.DefaultBoolean(true)
+    public static boolean convertBarrels;
+
     @Config.Comment("ChestGenHooks categories that should stay as normal chests. Use /lootr categories to list them.")
     @Config.DefaultStringList({ "bonusChest" })
     public static String[] categoryBlacklist;

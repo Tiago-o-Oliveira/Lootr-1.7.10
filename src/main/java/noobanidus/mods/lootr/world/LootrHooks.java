@@ -4,10 +4,8 @@ import java.lang.reflect.Field;
 import java.util.Collection;
 import java.util.Map;
 
-import net.minecraft.init.Blocks;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraft.world.World;
 import net.minecraftforge.common.ChestGenHooks;
@@ -52,12 +50,11 @@ public final class LootrHooks {
         lastCategory = null;
         lastPool = null;
 
-        if (category == null || !(inventory instanceof TileEntityChest)) return;
-        TileEntityChest chest = (TileEntityChest) inventory;
-        if (chest.getClass() != TileEntityChest.class) return; // modded chest subclasses (iron chests etc.) stay as-is
-        if (chest.getWorldObj() == null || chest.getWorldObj().isRemote) return;
-        if (chest.getBlockType() != Blocks.chest && chest.getBlockType() != Blocks.trapped_chest) return;
-        WorldGenHandler.enqueueTagged(chest, category, pool);
+        if (category == null || !(inventory instanceof TileEntity)) return;
+        TileEntity tile = (TileEntity) inventory;
+        if (tile.getWorldObj() == null || tile.getWorldObj().isRemote) return;
+        if (Convertible.replacement(tile.getWorldObj(), tile) == null) return;
+        WorldGenHandler.enqueueTagged(tile, category, pool);
     }
 
     public static void enterPopulate() {
@@ -75,7 +72,7 @@ public final class LootrHooks {
 
     public static void onSetTileEntity(World world, int x, int y, int z, TileEntity tile) {
         if (populateDepth <= 0 || tile == null || world == null || world.isRemote) return;
-        if (tile.getClass() != TileEntityChest.class) return;
+        if (!Convertible.isCandidateTile(tile)) return;
         if (!WorldgenConfig.convertUntaggedChests) return;
         WorldGenHandler.trackWorldGenChest(world, x, y, z);
     }

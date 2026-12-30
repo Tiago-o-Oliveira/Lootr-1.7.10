@@ -16,11 +16,13 @@ rolls the copy.
 structure places in neighbouring, already generated chunks are found too.
 - Every converted chest keeps a copy of its original contents as a fallback, used if its loot category can no longer be
 rolled.
+- Et Futurum Requiem's wooden barrels from world generation become loot barrels the same way. They look and sound
+like Et Futurum's barrel (only when Et Futurum is installed).
 - Loot chest and trapped loot chest. The "opened" texture is shown only to players who already looted that chest, and
 sneak + right-click shows it as unopened again.
 - Lootr chests expose no inventory, so hoppers, pipes and storage networks can't take from or add to them.
 - Breaking needs sneaking, or can be disabled. Fake players can't break them by default.
-- `/lootr chest [category]`, `/lootr trapped [category]`, `/lootr clear <player|uuid>`, `/lootr categories`,
+- `/lootr chest [category]`, `/lootr trapped [category]`, `/lootr barrel [category]`, `/lootr clear <player|uuid>`, `/lootr categories`,
 `/lootr info`
 
 ## Supported Structures
@@ -30,7 +32,7 @@ Anything that fills vanilla chests during world generation, including vanilla st
 - Runic Dungeons
 - Roguelike Dungeons (GTNH Version)
 
-Modded chest blocks (Iron Chests and others) are left alone.
+Modded chest blocks (Iron Chests and others) and Et Futurum's metal barrels are left alone.
 
 ##  Planned
 
@@ -44,6 +46,10 @@ The config file is `config/lootr.cfg`.
 - **worldgen**: which chests are converted, a loot category blacklist (bonus chest by default), and dimension filters.
 - **breaking**: break protection, fake players and explosion resistance.
 - **misc**: comparator output.
+
+## Optional Dependencies
+
+- [Et Futurum Requiem](https://github.com/Roadhog360/Et-Futurum-Requiem) (loot barrels)
 
 ## Hard Dependencies
 
