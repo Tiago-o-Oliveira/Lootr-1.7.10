@@ -7,9 +7,9 @@ import java.util.List;
 import java.util.Set;
 
 import net.minecraft.block.Block;
+import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.inventory.IInventory;
 import net.minecraft.world.ChunkPosition;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
@@ -136,8 +136,7 @@ public class WorldGenHandler {
         return any ? copy : null;
     }
 
-    private static void convert(World world, TileEntity tile, String category, LootPool pool,
-        ItemStack[] reference) {
+    private static void convert(World world, TileEntity tile, String category, LootPool pool, ItemStack[] reference) {
         int x = tile.xCoord, y = tile.yCoord, z = tile.zCoord;
         try {
             Block replacement = Convertible.replacement(world, tile);

@@ -58,10 +58,7 @@ public final class EtFuturumCompat {
     /** True for an EFR wooden barrel tile that sits in an EFR wooden barrel block. */
     public static boolean isWoodenBarrel(TileEntity te, Block block) {
         resolve();
-        return barrel != null && barrelTile != null
-            && te != null
-            && te.getClass() == barrelTile
-            && block == barrel;
+        return barrel != null && barrelTile != null && te != null && te.getClass() == barrelTile && block == barrel;
     }
 
     /** True if the tile is an EFR barrel tile of any kind (cheap check used while chunks generate). */
