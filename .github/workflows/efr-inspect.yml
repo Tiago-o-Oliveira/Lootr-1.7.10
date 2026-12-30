@@ -1,0 +1,30 @@
+name: efr-inspect
+on:
+  push:
+    branches: [ claude/efr-inspect ]
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: dump
+        run: |
+          set +e
+          mkdir -p out
+          for r in GTNewHorizons/Et-Futurum-Requiem Roadhog360/Et-Futurum-Requiem; do
+            git clone -q --depth 50 https://github.com/$r efr && break
+          done
+          cd efr
+          (git log -3 --format='%h %ad %s' --date=short; git tag --sort=-creatordate | head -5) > ../out/efr-head.txt
+          git checkout -q 2.7.13-GTNH 2>/dev/null || git checkout -q 2.7.13 2>/dev/null; git log -1 --format='%h %s' >> ../out/efr-head.txt
+          F=$(grep -rlE "class (BlockBarrel|TileEntityBarrel)\b" --include=*.java src)
+          echo "$F" > ../out/files.txt
+          for f in $F; do echo "##### $f"; cat "$f"; done > ../out/barrel-src.txt
+          grep -rn "BlockBarrel\|TileEntityBarrel\|\"barrel\"" --include=*.java src | grep -v "^src/main/java/.*/BlockBarrel.java\|TileEntityBarrel.java" > ../out/barrel-refs.txt
+          find src/main/resources -iname "*barrel*" > ../out/barrel-assets.txt
+          grep -rn "barrel" src/main/resources/assets/*/sounds.json > ../out/barrel-sounds.txt
+          cd ..
+          git config user.name ci; git config user.email ci@example.com
+          git add -f out && git commit -qm "efr dump" && git push -q origin HEAD:claude/efr-inspect-out -f
