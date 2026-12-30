@@ -16,7 +16,8 @@ public class BreakHandler {
 
     @SubscribeEvent
     public void onBreak(BlockEvent.BreakEvent event) {
-        if (event.world.isRemote || !(event.block instanceof BlockLootrChest || event.block instanceof BlockLootrBarrel)) return;
+        if (event.world.isRemote
+            || !(event.block instanceof BlockLootrChest || event.block instanceof BlockLootrBarrel)) return;
         EntityPlayer player = event.getPlayer();
         if (player == null) return;
         if (player instanceof FakePlayer) {
