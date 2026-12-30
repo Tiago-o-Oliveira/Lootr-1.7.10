@@ -25,6 +25,9 @@ jobs:
           grep -rn "BlockBarrel\|TileEntityBarrel\|\"barrel\"" --include=*.java src | grep -v "^src/main/java/.*/BlockBarrel.java\|TileEntityBarrel.java" > ../out/barrel-refs.txt
           find src/main/resources -iname "*barrel*" > ../out/barrel-assets.txt
           grep -rn "barrel" src/main/resources/assets/*/sounds.json > ../out/barrel-sounds.txt
+          for f in src/main/java/ganymedes01/etfuturum/client/renderer/block/BlockBarrelRenderer.java src/main/java/ganymedes01/etfuturum/client/renderer/block/BlockModelBase.java src/main/java/ganymedes01/etfuturum/lib/Reference.java; do echo "##### $f"; cat $f; done > ../out/render-src.txt
+          grep -rn "barrel" src/main/resources/assets/*/sounds.json src/main/resources/assets/*/*/sounds.json > ../out/barrel-sounds.txt
+          grep -rn "MCAssetVer" --include=*.java src | head -5 >> ../out/barrel-sounds.txt
           cd ..
           git config user.name ci; git config user.email ci@example.com
           git add -f out && git commit -qm "efr dump" && git push -q origin HEAD:claude/efr-inspect-out -f
