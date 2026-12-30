@@ -7,10 +7,9 @@ import java.util.List;
 import java.util.Set;
 
 import net.minecraft.block.Block;
-import net.minecraft.init.Blocks;
+import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.world.ChunkPosition;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
@@ -38,7 +37,7 @@ public class WorldGenHandler {
     /** Positions of blacklisted-category chests, so the untagged pass leaves them alone too. */
     private static final Set<String> SKIPPED = new HashSet<>();
 
-    static void enqueueTagged(TileEntityChest chest, String category, LootPool pool) {
+    static void enqueueTagged(TileEntity chest, String category, LootPool pool) {
         World world = chest.getWorldObj();
         if (!WorldgenConfig.isDimensionAllowed(world.provider.dimensionId)) return;
         if (!WorldgenConfig.convertTaggedChests || WorldgenConfig.isCategoryBlacklisted(category)) {
@@ -72,7 +71,7 @@ public class WorldGenHandler {
         List<Tagged> tagged = new ArrayList<>(TAGGED);
         TAGGED.clear();
         for (Tagged t : tagged) {
-            TileEntityChest chest = t.chest.get();
+            TileEntity chest = t.chest.get();
             if (chest == null) continue;
             World world = chest.getWorldObj();
             if (world == null || chest.isInvalid()) continue;
@@ -114,19 +113,17 @@ public class WorldGenHandler {
         for (TileEntity te : tiles) convertUntagged(world, te);
     }
 
-    /** Converts a plain, non-empty vanilla chest into a Lootr chest that hands every player a copy of its contents. */
+    /** Converts a plain, non-empty chest or barrel into a Lootr one that hands every player a copy of its contents. */
     private static void convertUntagged(World world, TileEntity te) {
-        if (te == null || te.isInvalid() || te.getClass() != TileEntityChest.class) return;
-        Block block = world.getBlock(te.xCoord, te.yCoord, te.zCoord);
-        if (block != Blocks.chest && block != Blocks.trapped_chest) return;
+        if (Convertible.replacement(world, te) == null) return;
         if (SKIPPED.contains(key(world, te.xCoord, te.yCoord, te.zCoord))) return;
-        TileEntityChest chest = (TileEntityChest) te;
-        ItemStack[] copy = copyContents(chest);
-        if (copy != null) convert(world, chest, null, null, copy);
+        ItemStack[] copy = copyContents(te);
+        if (copy != null) convert(world, te, null, null, copy);
     }
 
     /** A copy of the chest's items, or null if it's empty. */
-    private static ItemStack[] copyContents(TileEntityChest chest) {
+    private static ItemStack[] copyContents(TileEntity tile) {
+        IInventory chest = (IInventory) tile;
         ItemStack[] copy = new ItemStack[chest.getSizeInventory()];
         boolean any = false;
         for (int i = 0; i < copy.length; i++) {
@@ -139,16 +136,16 @@ public class WorldGenHandler {
         return any ? copy : null;
     }
 
-    private static void convert(World world, TileEntityChest chest, String category, LootPool pool,
-        ItemStack[] reference) {
-        int x = chest.xCoord, y = chest.yCoord, z = chest.zCoord;
+    private static void convert(World world, TileEntity tile, String category, LootPool pool, ItemStack[] reference) {
+        int x = tile.xCoord, y = tile.yCoord, z = tile.zCoord;
         try {
-            Block old = world.getBlock(x, y, z);
+            Block replacement = Convertible.replacement(world, tile);
+            if (replacement == null) return;
             int meta = world.getBlockMetadata(x, y, z);
-            Block replacement = old == Blocks.trapped_chest ? Lootr.TRAPPED_CHEST : Lootr.CHEST;
-            // Empty the vanilla chest first so breakBlock() doesn't spill its contents.
+            // Empty the original container first so breakBlock() doesn't spill its contents.
+            IInventory chest = (IInventory) tile;
             for (int i = 0; i < chest.getSizeInventory(); i++) chest.setInventorySlotContents(i, null);
-            world.setBlock(x, y, z, replacement, meta < 2 || meta > 5 ? 3 : meta, 2);
+            world.setBlock(x, y, z, replacement, Convertible.replacementMeta(replacement, meta), 2);
             TileEntity te = world.getTileEntity(x, y, z);
             if (te instanceof TileLootrChest) {
                 ((TileLootrChest) te).setSource(category, pool, reference);
@@ -181,11 +178,11 @@ public class WorldGenHandler {
 
     private static final class Tagged {
 
-        final WeakReference<TileEntityChest> chest;
+        final WeakReference<TileEntity> chest;
         final String category;
         final LootPool pool;
 
-        Tagged(TileEntityChest chest, String category, LootPool pool) {
+        Tagged(TileEntity chest, String category, LootPool pool) {
             this.chest = new WeakReference<>(chest);
             this.category = category;
             this.pool = pool;

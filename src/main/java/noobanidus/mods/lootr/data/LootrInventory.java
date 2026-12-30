@@ -8,6 +8,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
+import noobanidus.mods.lootr.tile.TileLootrBarrel;
 import noobanidus.mods.lootr.tile.TileLootrChest;
 
 /** One player's view of a Lootr chest. Wraps the array stored in {@link ChestData}, so edits are saved directly. */
@@ -19,6 +20,7 @@ public class LootrInventory implements IInventory {
     private final World world;
     private final int x, y, z;
     private final UUID chestId;
+    private final boolean barrel;
 
     public LootrInventory(ChestData data, UUID owner, ItemStack[] items, TileLootrChest tile) {
         this.data = data;
@@ -29,6 +31,7 @@ public class LootrInventory implements IInventory {
         this.y = tile.yCoord;
         this.z = tile.zCoord;
         this.chestId = tile.getTileId();
+        this.barrel = tile instanceof TileLootrBarrel;
     }
 
     public boolean isFor(TileLootrChest tile) {
@@ -84,7 +87,7 @@ public class LootrInventory implements IInventory {
 
     @Override
     public String getInventoryName() {
-        return "container.lootr.chest";
+        return barrel ? "container.lootr.barrel" : "container.lootr.chest";
     }
 
     @Override

@@ -8,6 +8,7 @@ import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.world.BlockEvent;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import noobanidus.mods.lootr.block.BlockLootrBarrel;
 import noobanidus.mods.lootr.block.BlockLootrChest;
 import noobanidus.mods.lootr.config.BreakingConfig;
 
@@ -15,7 +16,8 @@ public class BreakHandler {
 
     @SubscribeEvent
     public void onBreak(BlockEvent.BreakEvent event) {
-        if (event.world.isRemote || !(event.block instanceof BlockLootrChest)) return;
+        if (event.world.isRemote
+            || !(event.block instanceof BlockLootrChest || event.block instanceof BlockLootrBarrel)) return;
         EntityPlayer player = event.getPlayer();
         if (player == null) return;
         if (player instanceof FakePlayer) {

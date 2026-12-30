@@ -39,7 +39,7 @@ public class TileLootrChest extends TileEntity {
     public float lidAngle;
     public float prevLidAngle;
     public int numPlayersUsing;
-    private int ticksSinceSync;
+    protected int ticksSinceSync;
 
     public UUID getTileId() {
         if (tileId == null) tileId = UUID.randomUUID();
@@ -140,7 +140,7 @@ public class TileLootrChest extends TileEntity {
     }
 
     @SuppressWarnings("unchecked")
-    private int countPlayersUsing() {
+    protected int countPlayersUsing() {
         float r = 5.0F;
         List<EntityPlayer> players = worldObj.getEntitiesWithinAABB(
             EntityPlayer.class,

@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import net.minecraft.command.CommandBase;
+import net.minecraft.command.CommandException;
 import net.minecraft.command.ICommandSender;
 import net.minecraft.command.WrongUsageException;
 import net.minecraft.entity.player.EntityPlayer;
@@ -55,6 +56,18 @@ public class CommandLootr extends CommandBase {
             int dir = MathHelper.floor_double((double) (player.rotationYaw * 4.0F / 360.0F) + 0.5D) & 3;
             int meta = dir == 0 ? 2 : dir == 1 ? 5 : dir == 2 ? 3 : 4;
             world.setBlock(x, y, z, sub.equals("trapped") ? Lootr.TRAPPED_CHEST : Lootr.CHEST, meta, 3);
+            TileEntity te = world.getTileEntity(x, y, z);
+            if (te instanceof TileLootrChest) ((TileLootrChest) te).setSource(category, null, null);
+            sender.addChatMessage(new ChatComponentTranslation("lootr.commands.create", x, y, z, category));
+        } else if (sub.equals("barrel")) {
+            if (Lootr.BARREL == null) throw new CommandException("lootr.commands.barrel.missing");
+            EntityPlayerMP player = getCommandSenderAsPlayer(sender);
+            String category = args.length > 1 ? args[1] : ChestGenHooks.DUNGEON_CHEST;
+            World world = player.worldObj;
+            int x = MathHelper.floor_double(player.posX);
+            int y = MathHelper.floor_double(player.posY);
+            int z = MathHelper.floor_double(player.posZ);
+            world.setBlock(x, y, z, Lootr.BARREL, 1, 3); // facing up
             TileEntity te = world.getTileEntity(x, y, z);
             if (te instanceof TileLootrChest) ((TileLootrChest) te).setSource(category, null, null);
             sender.addChatMessage(new ChatComponentTranslation("lootr.commands.create", x, y, z, category));
@@ -136,8 +149,9 @@ public class CommandLootr extends CommandBase {
     @SuppressWarnings("rawtypes")
     public List addTabCompletionOptions(ICommandSender sender, String[] args) {
         if (args.length == 1)
-            return getListOfStringsMatchingLastWord(args, "chest", "trapped", "clear", "categories", "info");
-        if (args.length == 2 && (args[0].equalsIgnoreCase("chest") || args[0].equalsIgnoreCase("trapped"))) {
+            return getListOfStringsMatchingLastWord(args, "chest", "trapped", "barrel", "clear", "categories", "info");
+        if (args.length == 2 && (args[0].equalsIgnoreCase("chest") || args[0].equalsIgnoreCase("trapped")
+            || args[0].equalsIgnoreCase("barrel"))) {
             return getListOfStringsMatchingLastWord(args, categories().toArray(new String[0]));
         }
         if (args.length == 2 && args[0].equalsIgnoreCase("clear")) {
