@@ -1,0 +1,5 @@
+src/main/java/ganymedes01/etfuturum/blocks/BlockComposter.java:106:				world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.composter.fill_success", 1, 1);
+src/main/java/ganymedes01/etfuturum/blocks/BlockComposter.java:111:				world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.composter.fill", 1, 1);
+src/main/java/ganymedes01/etfuturum/blocks/BlockComposter.java:144:			world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.composter.empty", 1, 1, true);
+src/main/java/ganymedes01/etfuturum/blocks/BlockComposter.java:154:			world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.composter.ready", 1, 1);
+src/main/java/ganymedes01/etfuturum/blocks/BlockComposter.java:275:				world.playSound(x + 0.5D, y + 0.5D, z + 0.5D, Reference.MCAssetVer + ":block.composter.empty", 1, 1, true);
